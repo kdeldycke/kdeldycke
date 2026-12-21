@@ -1,6 +1,6 @@
 [tool.repomatic]
 notification.unsubscribe = true
-exclude = ["skills", "changelog", "workflows/changelog.yaml", "workflows/debug.yaml", "workflows/docs.yaml", "workflows/release.yaml"]
+exclude = ["skills", "changelog", "workflows/changelog.yaml", "workflows/docs.yaml", "workflows/release.yaml"]
 
 [tool.typos]
 # Correct capitalization for proper nouns, plus "PATCHed"
