@@ -28,14 +28,13 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+    # Any workflow of `main` can write a cache entry, and this job would run what it restores with the PAT.
+    cache-mode: none
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          # The pull request is opened with this token, and one opened with the default token triggers no
-          # `pull_request` workflow: the linters would never run on the copy.
-          token: ${{ secrets.REPOMATIC_PAT || github.token }}
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
+          enable-cache: false
           version: "0.13.12"
       # The readme of this repository is a copy of https://kevin.deldycke.com/about, the one place where the bio is
       # written. Each deploy of the blog publishes the Markdown of that page, and the script downloads it, so the
@@ -50,6 +49,8 @@ jobs:
       # cooldown the same way those reusable workflows do.
       - name: Sync pull request
         env:
+          # This token pushes the branch and opens the pull request. The default token starts no `pull_request`
+          # workflow, so the linters would never run on the copy.
           GH_TOKEN: ${{ secrets.REPOMATIC_PAT || github.token }}
         run: >
           uvx --no-progress --exclude-newer-package repomatic=P0D 'repomatic==9.0.0'
