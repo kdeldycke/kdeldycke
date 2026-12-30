@@ -44,7 +44,8 @@ jobs:
           uv --no-progress run --script .github/render_readme.py
           --output readme.md
       # `pr-sync` opens the pull request when the page moved, refreshes it on the next run, and does nothing when the
-      # copy is the same. `--add-path` limits the commit to the readme.
+      # copy is the same. The branch takes the name of the template file, and `--add-path` limits the commit to the
+      # readme.
       # The pin must equal the `uses:` refs of the thin callers, which lint-repo enforces, and repomatic skips the
       # cooldown the same way those reusable workflows do.
       - name: Sync pull request
@@ -55,9 +56,5 @@ jobs:
         run: >
           uvx --no-progress --exclude-newer-package repomatic=P0D 'repomatic==9.0.0'
           pr-sync
-          --branch sync-readme
-          --title "Sync the readme with the About page of the blog"
-          --body "The About page of the blog changed, and this readme is its copy.
-          Edit the page in kdeldycke/blog, not this file."
-          --commit-message "Sync the readme with the About page of the blog"
+          --template-file .github/pr-templates/sync-readme.md
           --add-path readme.md
