@@ -42,7 +42,7 @@ The most relevant experience was in [growing a team from 0 to 12](https://kevin.
 
 ## Interviews
 
-- 👔 [VP of Engineering at Scaleway](https://kevin.deldycke.com/2020/engineering-to-management-transition) (Developer to Manager, 2020) - In which I go back on my career transition from Software Developer to Enginneering Manager, and growing a team from 0 to 12 to care about a critical part of a cloud provider.
+- 👔 [VP of Engineering at Scaleway](https://kevin.deldycke.com/2020/engineering-to-management-transition) (Developer to Manager, 2020) - In which I go back on my career transition from Software Developer to Engineering Manager, and growing a team from 0 to 12 to care about a critical part of a cloud provider.
 
 - 🧘‍♂️ [Bien-être au travail](https://putaindecode.io/podcasts/s01e09-dotjs-react-native-bien-etre-au-travail) (Putain de code, S01E09, 2018) - I was invited in this French podcast to discuss well-being at work. Sounds dull, but it was a great opportunity for the hosts to share their personal anecdotes and stories on the job, and for me to comment on my first few months as a rookie manager.
 
